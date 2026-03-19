@@ -72,7 +72,6 @@ kubectl top pods -n open5gs
 | UPF Memory | 42 MiB | 26 MiB |
 | AMF Memory | 34 MiB | 16 MiB |
 
-![Results](results/vnf_comparison.png)
 
 ## Key Findings
 
