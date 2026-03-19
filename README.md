@@ -81,7 +81,3 @@ kubectl top pods -n open5gs
 - K3s installs in 30 seconds vs 5 minutes for Minikube
 - Identical YAML manifests work on both environments without modification
 
-## Troubleshooting
-
-See [GenAI_troubleshooting.md](GenAI_troubleshooting.md) for a full log of 15 issues encountered and resolved during the experiment.
-EOF
