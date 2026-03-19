@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: open5gs-upf
+  namespace: open5gs
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: open5gs-upf
+  template:
+    metadata:
+      labels:
+        app: open5gs-upf
+    spec:
+      initContainers:
+      - name: init-logs
+        image: busybox
+        command: ["sh", "-c", "mkdir -p /open5gs/install/var/log/open5gs && chmod 777 /open5gs/install/var/log/open5gs"]
+        volumeMounts:
+        - name: logs
+          mountPath: /open5gs/install/var/log/open5gs
+      containers:
+      - name: upf
+        image: ghcr.io/borjis131/upf:v2.7.6
+        securityContext:
+          privileged: true
+          capabilities:
+            add: ["NET_ADMIN", "SYS_MODULE"]
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "50m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+        ports:
+        - containerPort: 8805
+          protocol: UDP
+        - containerPort: 2152
+          protocol: UDP
+        volumeMounts:
+        - name: logs
+          mountPath: /open5gs/install/var/log/open5gs
+      volumes:
+      - name: logs
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: open5gs-upf
+  namespace: open5gs
+spec:
+  selector:
+    app: open5gs-upf
+  ports:
+  - name: pfcp
+    port: 8805
+    protocol: UDP
+  - name: gtpu
+    port: 2152
+    protocol: UDP
