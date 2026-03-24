@@ -1,6 +1,5 @@
 # GenAI Troubleshooting Log
 
-
 ---
 
 ## Issues and Solutions
