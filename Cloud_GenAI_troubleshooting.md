@@ -1,6 +1,5 @@
 # GenAI Troubleshooting Log
 
-Tool used: Claude (Anthropic)
 
 ---
 
